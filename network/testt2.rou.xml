@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2025-04-27 13:25:34 by Eclipse SUMO netedit Version 1.22.0
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- Vehicles, persons and containers (sorted by depart) -->
+    <flow id="f_0" begin="0.00" departSpeed="5.00" from="E0" to="-E4" end="3600.00" probability="0.5"/>
+    <flow id="f_1" begin="0.00" departSpeed="5.00" color="0,128,128" from="E4" to="E2.140" via="E0.136 E1 E2" end="3600.00" probability="0.5"/>
+    <flow id="f_2" begin="0.00" departSpeed="5.00" color="magenta" from="E0" to="E0.136" end="3600.00" probability="0.5"/>
+    <flow id="f_3" begin="0.00" departSpeed="5.00" color="red" from="E4" to="-E4" end="3600.00" probability="0.5"/>
+</routes>

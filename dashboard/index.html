@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSO-CNN Traffic Signal Control — Dashboard</title>
+    <meta name="description" content="Visualization dashboard for PSO-CNN adaptive traffic signal control system showing performance comparison and CNN metrics.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- ─── Header ────────────────────────────────────────────────────── -->
+    <header id="dashboard-header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="logo-icon">
+                    <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                        <circle cx="18" cy="18" r="16" stroke="url(#grad1)" stroke-width="2.5" fill="none"/>
+                        <circle cx="18" cy="10" r="3" fill="#ff4d4d"/>
+                        <circle cx="18" cy="18" r="3" fill="#ffd700"/>
+                        <circle cx="18" cy="26" r="3" fill="#00e676"/>
+                        <defs><linearGradient id="grad1" x1="0" y1="0" x2="36" y2="36">
+                            <stop offset="0%" stop-color="#00d2ff"/><stop offset="100%" stop-color="#7b2ff7"/>
+                        </linearGradient></defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1>PSO-CNN Traffic Signal Control</h1>
+                    <p class="subtitle">Adaptive Signal Optimization Dashboard</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="status-badge" id="status-badge">
+                    <span class="pulse"></span>
+                    <span>Loading Data...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ─── KPI Cards ─────────────────────────────────────────────────── -->
+    <section id="kpi-section">
+        <div class="kpi-grid">
+            <div class="kpi-card" id="kpi-wait">
+                <div class="kpi-icon">⏱️</div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Wait Time Reduction</span>
+                    <span class="kpi-value" id="kpi-wait-value">—</span>
+                    <span class="kpi-detail" id="kpi-wait-detail">Traditional → PSO</span>
+                </div>
+            </div>
+            <div class="kpi-card" id="kpi-queue">
+                <div class="kpi-icon">🚗</div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Queue Reduction</span>
+                    <span class="kpi-value" id="kpi-queue-value">—</span>
+                    <span class="kpi-detail" id="kpi-queue-detail">Avg queue length</span>
+                </div>
+            </div>
+            <div class="kpi-card" id="kpi-co2">
+                <div class="kpi-icon">🌱</div>
+                <div class="kpi-content">
+                    <span class="kpi-label">CO₂ Reduction</span>
+                    <span class="kpi-value" id="kpi-co2-value">—</span>
+                    <span class="kpi-detail" id="kpi-co2-detail">Emissions saved</span>
+                </div>
+            </div>
+            <div class="kpi-card" id="kpi-cnn">
+                <div class="kpi-icon">🧠</div>
+                <div class="kpi-content">
+                    <span class="kpi-label">CNN Test Accuracy</span>
+                    <span class="kpi-value" id="kpi-cnn-value">—</span>
+                    <span class="kpi-detail" id="kpi-cnn-detail">Traffic density model</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Charts Section ────────────────────────────────────────────── -->
+    <section id="charts-section">
+        <!-- Wait Time Comparison -->
+        <div class="chart-card full-width" id="chart-wait-card">
+            <div class="chart-header">
+                <h2>⏱️ Average Wait Time — Traditional vs PSO-CNN</h2>
+                <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-color" style="background:#ff6b6b"></span>Traditional</span>
+                    <span class="legend-item"><span class="legend-color" style="background:#00e676"></span>PSO-CNN</span>
+                </div>
+            </div>
+            <div class="chart-body">
+                <canvas id="waitTimeChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Queue Length & Speed -->
+        <div class="chart-row">
+            <div class="chart-card" id="chart-queue-card">
+                <div class="chart-header">
+                    <h2>🚗 Queue Length Over Time</h2>
+                </div>
+                <div class="chart-body">
+                    <canvas id="queueChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card" id="chart-speed-card">
+                <div class="chart-header">
+                    <h2>💨 Average Speed</h2>
+                </div>
+                <div class="chart-body">
+                    <canvas id="speedChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emissions -->
+        <div class="chart-card full-width" id="chart-emissions-card">
+            <div class="chart-header">
+                <h2>🌱 CO₂ Emissions & Fuel Consumption</h2>
+            </div>
+            <div class="chart-body">
+                <canvas id="emissionsChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CNN Metrics Section ───────────────────────────────────────── -->
+    <section id="cnn-section">
+        <div class="section-title">
+            <h2>🧠 CNN Model — Traffic Density Classification</h2>
+            <p>3-layer Convolutional Neural Network trained on synthetic intersection images</p>
+        </div>
+
+        <div class="cnn-grid">
+            <!-- Training Curves -->
+            <div class="chart-card" id="chart-cnn-acc-card">
+                <div class="chart-header">
+                    <h2>📈 Training & Validation Accuracy</h2>
+                </div>
+                <div class="chart-body">
+                    <canvas id="cnnAccuracyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card" id="chart-cnn-loss-card">
+                <div class="chart-header">
+                    <h2>📉 Training & Validation Loss</h2>
+                </div>
+                <div class="chart-body">
+                    <canvas id="cnnLossChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confusion Matrix & Per-Class Accuracy -->
+        <div class="cnn-grid">
+            <div class="chart-card" id="chart-confusion-card">
+                <div class="chart-header">
+                    <h2>🎯 Confusion Matrix</h2>
+                </div>
+                <div class="chart-body">
+                    <canvas id="confusionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card" id="chart-perclass-card">
+                <div class="chart-header">
+                    <h2>📊 Per-Class F1 Score</h2>
+                </div>
+                <div class="chart-body">
+                    <canvas id="perClassChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Comparison Table ──────────────────────────────────────────── -->
+    <section id="table-section">
+        <div class="section-title">
+            <h2>📋 Performance Comparison Summary</h2>
+        </div>
+        <div class="table-card">
+            <table id="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Traditional (Fixed)</th>
+                        <th>PSO-CNN (Optimized)</th>
+                        <th>Improvement</th>
+                    </tr>
+                </thead>
+                <tbody id="comparison-tbody">
+                    <!-- Filled by JS -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ─── CNN Architecture ──────────────────────────────────────────── -->
+    <section id="architecture-section">
+        <div class="section-title">
+            <h2>🏗️ System Architecture</h2>
+        </div>
+        <div class="architecture-card">
+            <div class="arch-flow">
+                <div class="arch-block arch-sumo">
+                    <div class="arch-icon">🚦</div>
+                    <div class="arch-label">SUMO Simulation</div>
+                    <div class="arch-desc">Traffic environment</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-block arch-traci">
+                    <div class="arch-icon">📡</div>
+                    <div class="arch-label">TraCI Interface</div>
+                    <div class="arch-desc">Vehicle data extraction</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-block arch-cnn">
+                    <div class="arch-icon">🧠</div>
+                    <div class="arch-label">CNN Classifier</div>
+                    <div class="arch-desc">Density classification</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-block arch-pso">
+                    <div class="arch-icon">🐝</div>
+                    <div class="arch-label">PSO Optimizer</div>
+                    <div class="arch-desc">Signal timing optimization</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-block arch-signal">
+                    <div class="arch-icon">🟢</div>
+                    <div class="arch-label">Signal Controller</div>
+                    <div class="arch-desc">Adaptive green times</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Footer ────────────────────────────────────────────────────── -->
+    <footer id="dashboard-footer">
+        <p>PSO-CNN Adaptive Traffic Signal Control System &mdash; ICIOT Mini Project</p>
+        <p class="footer-tech">Built with SUMO • TraCI • TensorFlow/Keras • PSO • Chart.js</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

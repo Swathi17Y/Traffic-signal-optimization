@@ -1,0 +1,29 @@
+{
+  "traditional": {
+    "avg_wait_time": 14.309339025725397,
+    "avg_queue_length": 8.844,
+    "avg_co2": 75189.99534920721,
+    "avg_fuel": 23982.79436778379,
+    "avg_speed": 5.280365853653834,
+    "max_wait_time": 87.0
+  },
+  "pso_cnn": {
+    "avg_wait_time": 11.735053945081972,
+    "avg_queue_length": 10.184,
+    "avg_co2": 77794.39965804265,
+    "avg_fuel": 24813.538398557692,
+    "avg_speed": 5.307046268695028,
+    "max_wait_time": 51.0
+  },
+  "improvements": {
+    "wait_time": 17.99024452502916,
+    "queue_length": -15.151515151515152,
+    "co2_emissions": -3.463764423364734,
+    "fuel_consumption": -3.4639167481244146
+  },
+  "cnn_inference": {
+    "total_predictions": 2000,
+    "correct_predictions": 1915,
+    "accuracy": 95.75
+  }
+}

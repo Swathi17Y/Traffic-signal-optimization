@@ -1,0 +1,16 @@
+<net>
+  <location netOffset="0.00,0.00" convBoundary="-100.00,-100.00,100.00,100.00" origBoundary="-100.00,-100.00,100.00,100.00"/>
+  <edge id="1" from="north" to="center" type="car"><lane id="1_0" index="0" speed="13.9" length="100.0"/></edge>
+  <edge id="2" from="east" to="center" type="car"><lane id="2_0" index="0" speed="13.9" length="100.0"/></edge>
+  <edge id="3" from="south" to="center" type="car"><lane id="3_0" index="0" speed="13.9" length="100.0"/></edge>
+  <edge id="4" from="west" to="center" type="car"><lane id="4_0" index="0" speed="13.9" length="100.0"/></edge>
+  <edge id="5" from="center" to="north" type="car"><lane id="5_0" index="0" speed="13.9" length="100.0"/></edge>
+  <edge id="6" from="center" to="east" type="car"><lane id="6_0" index="0" speed="13.9" length="100.0"/></edge>
+  <edge id="7" from="center" to="south" type="car"><lane id="7_0" index="0" speed="13.9" length="100.0"/></edge>
+  <edge id="8" from="center" to="west" type="car"><lane id="8_0" index="0" speed="13.9" length="100.0"/></edge>
+  <junction id="center" type="traffic_light" x="0.00" y="0.00" incLanes="1_0 2_0 3_0 4_0" intLanes=":center_0 :center_1 :center_2 :center_3" shape="0,0 10,0 10,10 0,10"/>
+  <junction id="north" type="priority" x="0.00" y="100.00"/>
+  <junction id="east" type="priority" x="100.00" y="0.00"/>
+  <junction id="south" type="priority" x="0.00" y="-100.00"/>
+  <junction id="west" type="priority" x="-100.00" y="0.00"/>
+</net>

@@ -1,0 +1,27 @@
+<routes>
+    <vType id="car" accel="1.0" decel="4.5" sigma="0.5" length="5" maxSpeed="25" guiShape="passenger"/>
+
+    <!-- Route definitions -->
+    <route id="north2south" edges="E0 E2"/>
+    <route id="north2east" edges="E0 E1"/>
+    <route id="north2west" edges="E0 E3"/>
+
+    <route id="south2north" edges="E2 E0"/>
+    <route id="south2east" edges="E2 E1"/>
+    <route id="south2west" edges="E2 E3"/>
+
+    <route id="east2north" edges="E1 E0"/>
+    <route id="east2south" edges="E1 E2"/>
+    <route id="east2west" edges="E1 E3"/>
+
+    <route id="west2north" edges="E3 E0"/>
+    <route id="west2south" edges="E3 E2"/>
+    <route id="west2east" edges="E3 E1"/>
+
+    <!-- Vehicle generation -->
+    <flow id="f1" type="car" route="north2south" begin="0" end="60" vehsPerHour="300"/>
+    <flow id="f2" type="car" route="south2north" begin="0" end="60" vehsPerHour="300"/>
+    <flow id="f3" type="car" route="east2west" begin="0" end="60" vehsPerHour="300"/>
+    <flow id="f4" type="car" route="west2east" begin="0" end="60" vehsPerHour="300"/>
+</routes>
+

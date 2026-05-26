@@ -1,0 +1,22 @@
+# Python virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE configurations
+.idea/
+.vscode/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large files and datasets
+sumo-win64-1.22.0.msi
+dataset/
+models/*.h5
+
+# OS specific files
+.DS_Store
+Thumbs.db

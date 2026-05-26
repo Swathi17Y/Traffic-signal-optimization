@@ -1,0 +1,11 @@
+<configuration>
+    <input>
+        <net-file value="simple.net.xml"/>
+        <route-files value="route.rou.xml"/>
+        <additional-files value="additional.add.xml"/>
+    </input>
+    <time>
+        <begin value="0"/>
+        <end value="1000"/>
+    </time>
+</configuration>
